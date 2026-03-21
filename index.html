@@ -3,869 +3,761 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>David Kini - Développeur Web & Maintenance Informatique</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#5D5CDE',
-                        primaryDark: '#4a49b8',
-                        secondary: '#1f2937',
-                        light: '#f9fafb',
-                        dark: '#181818',
-                    }
-                }
-            }
-        }
-        
-        // Détection du mode sombre
-        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            document.documentElement.classList.add('dark');
-        }
-        
-        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
-            if (event.matches) {
-                document.documentElement.classList.add('dark');
-            } else {
-                document.documentElement.classList.remove('dark');
-            }
-        });
-    </script>
+    <title>Bienvenu Kini – Développeur Full Stack & IA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
-        
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --bg: #fafaf8;
+            --surface: #ffffff;
+            --surface2: #f4f3ef;
+            --border: #e8e6e0;
+            --text: #1a1a18;
+            --text-soft: #6b6b62;
+            --text-muted: #a0a096;
+            --accent: #1a1a18;
+            --accent-green: #2d6a4f;
+            --accent-warm: #c8632a;
+            --accent-blue: #2563b0;
+            --accent-purple: #6941c6;
+            --tag-bg: #f0ede6;
+            --radius: 12px;
+            --radius-lg: 20px;
+        }
+        html { scroll-behavior: smooth; }
         body {
-            font-family: 'Poppins', sans-serif;
-            scroll-behavior: smooth;
-            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
-            background-size: 400% 400%;
-            animation: gradient 15s ease infinite;
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
         }
-        
-        @keyframes gradient {
-            0% {
-                background-position: 0% 50%;
-            }
-            50% {
-                background-position: 100% 50%;
-            }
-            100% {
-                background-position: 0% 50%;
-            }
+
+        /* REVEAL */
+        .reveal { opacity:0; transform:translateY(28px); transition:opacity 0.65s cubic-bezier(.22,1,.36,1), transform 0.65s cubic-bezier(.22,1,.36,1); }
+        .reveal.visible { opacity:1; transform:none; }
+        .reveal-left { opacity:0; transform:translateX(-30px); transition:opacity 0.65s cubic-bezier(.22,1,.36,1), transform 0.65s cubic-bezier(.22,1,.36,1); }
+        .reveal-left.visible { opacity:1; transform:none; }
+        .reveal-right { opacity:0; transform:translateX(30px); transition:opacity 0.65s cubic-bezier(.22,1,.36,1), transform 0.65s cubic-bezier(.22,1,.36,1); }
+        .reveal-right.visible { opacity:1; transform:none; }
+        .delay-1 { transition-delay:0.1s; } .delay-2 { transition-delay:0.2s; }
+        .delay-3 { transition-delay:0.3s; } .delay-4 { transition-delay:0.4s; }
+
+        /* NAV */
+        nav {
+            position:fixed; top:0; left:0; right:0; z-index:100;
+            background:rgba(250,250,248,0.92); backdrop-filter:blur(16px);
+            border-bottom:1px solid var(--border);
+            padding:0 5%; height:64px;
+            display:flex; align-items:center; justify-content:space-between;
         }
-        
-        .skill-item {
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        .nav-logo { font-family:'DM Serif Display',serif; font-size:1.25rem; letter-spacing:-0.02em; color:var(--text); text-decoration:none; }
+        .nav-logo span { color:var(--accent-warm); }
+        .nav-links { display:flex; gap:2rem; list-style:none; }
+        .nav-links a { font-size:0.875rem; font-weight:500; color:var(--text-soft); text-decoration:none; transition:color 0.2s; }
+        .nav-links a:hover { color:var(--text); }
+        .nav-cta { background:var(--accent); color:#fff !important; padding:0.45rem 1.1rem; border-radius:6px; font-weight:600 !important; }
+        .nav-cta:hover { background:#333 !important; }
+        .mobile-btn { display:none; background:none; border:none; cursor:pointer; font-size:1.25rem; color:var(--text); }
+        .mobile-menu { display:none; position:fixed; top:64px; left:0; right:0; background:var(--surface); border-bottom:1px solid var(--border); padding:1.5rem 5%; z-index:99; }
+        .mobile-menu.open { display:flex; flex-direction:column; gap:1rem; }
+        .mobile-menu a { font-size:1rem; font-weight:500; color:var(--text); text-decoration:none; }
+
+        /* HERO */
+        .hero {
+            min-height:100vh; padding:120px 5% 80px;
+            display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center;
+            max-width:1200px; margin:0 auto;
         }
-        
-        .skill-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        .hero-badge {
+            display:inline-flex; align-items:center; gap:0.5rem;
+            background:var(--tag-bg); border:1px solid var(--border);
+            padding:0.35rem 0.85rem; border-radius:100px;
+            font-size:0.8rem; font-weight:500; color:var(--text-soft); margin-bottom:1.5rem;
         }
-        
-        .timeline-item {
-            position: relative;
+        .hero-badge .dot { width:7px; height:7px; border-radius:50%; background:var(--accent-green); animation:pulse-dot 2s infinite; }
+        @keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+        .hero-title { font-family:'DM Serif Display',serif; font-size:clamp(2.8rem,5vw,4.2rem); line-height:1.1; letter-spacing:-0.02em; margin-bottom:1.2rem; }
+        .hero-title em { font-style:italic; color:var(--accent-warm); }
+        .hero-subtitle { font-size:1.05rem; color:var(--text-soft); line-height:1.7; margin-bottom:2rem; max-width:480px; }
+        .hero-btns { display:flex; gap:1rem; flex-wrap:wrap; }
+        .btn-primary { background:var(--accent); color:#fff; padding:0.8rem 1.8rem; border-radius:8px; font-weight:600; font-size:0.95rem; text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; transition:transform 0.2s,box-shadow 0.2s; }
+        .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,0,0,0.18); }
+        .btn-secondary { background:transparent; color:var(--text); border:1.5px solid var(--border); padding:0.8rem 1.8rem; border-radius:8px; font-weight:600; font-size:0.95rem; text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; transition:border-color 0.2s,background 0.2s; }
+        .btn-secondary:hover { border-color:var(--accent); background:var(--tag-bg); }
+
+        /* Hero visual */
+        .hero-visual { display:flex; flex-direction:column; gap:1.2rem; align-items:flex-end; }
+        .hero-card-main { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:2rem; width:100%; box-shadow:0 4px 32px rgba(0,0,0,0.06); }
+
+        /* ── PHOTO PROFIL ── */
+        .hero-avatar {
+            width:80px; height:80px; border-radius:50%;
+            overflow:hidden; margin-bottom:1rem;
+            border:3px solid var(--border);
+            background:linear-gradient(135deg,#2d6a4f,#c8632a);
+            display:flex; align-items:center; justify-content:center;
+            flex-shrink:0;
         }
-        
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 1px;
-            height: 100%;
-            background-color: #5D5CDE;
+        .hero-avatar img {
+            width:100%; height:100%; object-fit:cover; display:block;
         }
-        
-        .timeline-dot {
-            position: absolute;
-            left: -7px;
-            top: 5px;
-            width: 15px;
-            height: 15px;
-            border-radius: 50%;
-            background-color: #5D5CDE;
+        .hero-avatar-fallback { font-family:'DM Serif Display',serif; font-size:1.8rem; color:#fff; }
+
+        .hero-card-main h3 { font-size:1.1rem; font-weight:700; margin-bottom:0.2rem; }
+        .hero-card-main > p { font-size:0.85rem; color:var(--text-soft); margin-bottom:1rem; }
+        .hero-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:0.75rem; margin-top:1rem; }
+        .stat { text-align:center; padding:0.75rem; background:var(--surface2); border-radius:10px; }
+        .stat-num { font-family:'DM Serif Display',serif; font-size:1.4rem; color:var(--text); }
+        .stat-label { font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.06em; }
+        .tech-pills { display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:1rem; }
+        .tech-pill { padding:0.25rem 0.7rem; border-radius:100px; background:var(--tag-bg); border:1px solid var(--border); font-size:0.72rem; font-weight:500; color:var(--text-soft); }
+        .hero-mini-cards { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; width:100%; }
+        .mini-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:1rem; display:flex; align-items:center; gap:0.75rem; box-shadow:0 2px 12px rgba(0,0,0,0.04); }
+        .mini-card-icon { width:36px; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; }
+        .mini-card-icon.green { background:#dcfce7; color:var(--accent-green); }
+        .mini-card-icon.orange { background:#fef3e2; color:var(--accent-warm); }
+        .mini-card-icon.blue { background:#dbeafe; color:var(--accent-blue); }
+        .mini-card-icon.purple { background:#f3e8ff; color:var(--accent-purple); }
+        .mini-card h4 { font-size:0.8rem; font-weight:600; }
+        .mini-card p { font-size:0.7rem; color:var(--text-muted); }
+
+        /* SECTIONS */
+        section { padding:96px 5%; }
+        .section-inner { max-width:1100px; margin:0 auto; }
+        .section-eyebrow { font-size:0.75rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent-warm); margin-bottom:0.6rem; display:block; }
+        .section-title { font-family:'DM Serif Display',serif; font-size:clamp(2rem,3.5vw,2.8rem); line-height:1.15; letter-spacing:-0.02em; margin-bottom:1rem; }
+        .section-desc { font-size:1rem; color:var(--text-soft); max-width:560px; line-height:1.7; }
+        .section-header { margin-bottom:3.5rem; }
+        .divider { width:100%; height:1px; background:var(--border); }
+
+        /* ABOUT */
+        #about { background:var(--surface2); }
+        .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+        .about-text p { color:var(--text-soft); line-height:1.8; margin-bottom:1rem; font-size:1rem; }
+        .about-values { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:2rem; }
+        .value-item { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:1.2rem; }
+        .value-item i { font-size:1.2rem; margin-bottom:0.5rem; display:block; }
+        .value-item h4 { font-size:0.9rem; font-weight:700; margin-bottom:0.2rem; }
+        .value-item p { font-size:0.8rem; color:var(--text-muted); }
+        .value-item.v1 i { color:var(--accent-green); }
+        .value-item.v2 i { color:var(--accent-blue); }
+        .value-item.v3 i { color:var(--accent-warm); }
+        .value-item.v4 i { color:var(--accent-purple); }
+
+        /* SKILLS */
+        .skills-categories { display:flex; flex-direction:column; gap:3rem; }
+        .skill-category-title { display:flex; align-items:center; gap:0.75rem; font-size:1rem; font-weight:700; margin-bottom:1.2rem; }
+        .skill-category-title i { width:32px; height:32px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:0.9rem; }
+        .skill-category-title i.web { background:#dbeafe; color:var(--accent-blue); }
+        .skill-category-title i.sys { background:#fef3e2; color:var(--accent-warm); }
+        .skill-category-title i.ai { background:#f3e8ff; color:var(--accent-purple); }
+        .skill-category-title i.mob { background:#dcfce7; color:var(--accent-green); }
+        .skills-grid { display:flex; flex-wrap:wrap; gap:0.6rem; }
+        .skill-tag { display:flex; align-items:center; gap:0.5rem; padding:0.5rem 1rem; border-radius:100px; background:var(--surface); border:1.5px solid var(--border); font-size:0.85rem; font-weight:500; color:var(--text); transition:border-color 0.2s,transform 0.2s,box-shadow 0.2s; }
+        .skill-tag:hover { border-color:var(--accent); transform:translateY(-2px); box-shadow:0 4px 14px rgba(0,0,0,0.08); }
+        .skill-tag i { font-size:0.9rem; }
+
+        /* PROJECTS */
+        #projects { background:var(--surface2); }
+        .projects-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:1.5rem; }
+        .project-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); overflow:hidden; transition:transform 0.3s cubic-bezier(.22,1,.36,1),box-shadow 0.3s; display:flex; flex-direction:column; }
+        .project-card:hover { transform:translateY(-6px); box-shadow:0 16px 48px rgba(0,0,0,0.1); }
+        .project-banner { height:140px; display:flex; align-items:center; justify-content:center; font-size:3rem; position:relative; }
+        .project-banner.congo { background:linear-gradient(135deg,#1a3a2a,#2d6a4f); }
+        .project-banner.dab { background:linear-gradient(135deg,#7c3214,#c8632a); }
+        .project-banner.defi { background:linear-gradient(135deg,#1e3a5f,#2563b0); }
+        .project-banner.church { background:linear-gradient(135deg,#3b1a6b,#6941c6); }
+        .project-banner.lan { background:linear-gradient(135deg,#1a2a1a,#4a7c59); }
+        .project-banner.invest { background:linear-gradient(135deg,#0f2a1a,#1a5c3a); }
+        .project-banner.ist { background:linear-gradient(135deg,#1a2a4a,#2563b0); }
+        .project-card-body { padding:1.5rem; flex:1; display:flex; flex-direction:column; }
+        .project-card-body h3 { font-size:1.05rem; font-weight:700; margin-bottom:0.4rem; }
+        .project-card-body p { font-size:0.85rem; color:var(--text-soft); line-height:1.6; flex:1; margin-bottom:1rem; }
+        .project-tags { display:flex; flex-wrap:wrap; gap:0.35rem; margin-bottom:1rem; }
+        .project-tag { padding:0.2rem 0.55rem; border-radius:4px; font-size:0.7rem; font-weight:600; background:var(--tag-bg); color:var(--text-soft); }
+        .project-meta { display:flex; align-items:center; justify-content:space-between; padding-top:0.75rem; border-top:1px solid var(--border); }
+        .status-badge { display:flex; align-items:center; gap:0.4rem; font-size:0.72rem; font-weight:600; }
+        .status-badge .dot { width:6px; height:6px; border-radius:50%; }
+        .status-badge.done .dot { background:var(--accent-green); }
+        .status-badge.done { color:var(--accent-green); }
+        .status-badge.wip .dot { background:var(--accent-warm); animation:pulse-dot 1.5s infinite; }
+        .status-badge.wip { color:var(--accent-warm); }
+        .project-link { font-size:0.8rem; font-weight:600; color:var(--accent-blue); text-decoration:none; display:flex; align-items:center; gap:0.3rem; transition:gap 0.2s; }
+        .project-link:hover { gap:0.6rem; }
+        .private-badge { font-size:0.75rem; color:var(--text-muted); display:flex; align-items:center; gap:0.3rem; }
+        .major-badge { position:absolute; top:12px; right:12px; background:rgba(255,255,255,0.15); backdrop-filter:blur(6px); color:#fff; font-size:0.65rem; font-weight:700; padding:3px 8px; border-radius:4px; letter-spacing:0.08em; }
+
+        /* VISION */
+        .vision-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:1.2rem; }
+        .vision-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:1.8rem; transition:transform 0.3s,box-shadow 0.3s; }
+        .vision-card:hover { transform:translateY(-4px); box-shadow:0 12px 32px rgba(0,0,0,0.07); }
+        .vision-icon { width:48px; height:48px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.3rem; margin-bottom:1rem; }
+        .vision-icon.g { background:#dcfce7; color:var(--accent-green); }
+        .vision-icon.o { background:#fef3e2; color:var(--accent-warm); }
+        .vision-icon.b { background:#dbeafe; color:var(--accent-blue); }
+        .vision-icon.p { background:#f3e8ff; color:var(--accent-purple); }
+        .vision-card h3 { font-size:0.95rem; font-weight:700; margin-bottom:0.4rem; }
+        .vision-card p { font-size:0.82rem; color:var(--text-soft); line-height:1.6; }
+
+        /* CONTACT */
+        #contact { background:var(--surface2); }
+        .contact-grid { display:grid; grid-template-columns:1fr 1.2fr; gap:4rem; }
+        .contact-details { display:flex; flex-direction:column; gap:1rem; margin-bottom:0; }
+        .contact-item { display:flex; align-items:center; gap:1rem; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:1rem 1.2rem; }
+        .contact-item-icon { width:40px; height:40px; border-radius:10px; background:var(--tag-bg); display:flex; align-items:center; justify-content:center; color:var(--text); font-size:1rem; flex-shrink:0; }
+        .contact-item p:first-child { font-size:0.72rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.05em; }
+        .contact-item p:last-child { font-size:0.9rem; font-weight:500; }
+        .contact-item a { text-decoration:none; color:var(--text); }
+        .socials { display:flex; gap:0.75rem; margin-top:1.5rem; flex-wrap:wrap; }
+        .social-btn { width:44px; height:44px; border-radius:10px; background:var(--surface); border:1.5px solid var(--border); display:flex; align-items:center; justify-content:center; color:var(--text-soft); font-size:1rem; text-decoration:none; transition:all 0.2s; }
+        .social-btn:hover { transform:translateY(-2px); }
+        /* Couleurs spécifiques réseaux sociaux */
+        .social-btn.fb:hover { background:#1877f2; border-color:#1877f2; color:#fff; }
+        .social-btn.ig:hover { background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); border-color:#e6683c; color:#fff; }
+        .social-btn.wa { color:#25D366; border-color:#25D366; }
+        .social-btn.wa:hover { background:#25D366; border-color:#25D366; color:#fff; }
+        .social-btn.yt:hover { background:#ff0000; border-color:#ff0000; color:#fff; }
+        .social-btn.li:hover { background:#0077b5; border-color:#0077b5; color:#fff; }
+        .social-btn.gh:hover { background:#333; border-color:#333; color:#fff; }
+        .social-btn.tg:hover { background:#229ed9; border-color:#229ed9; color:#fff; }
+
+        .contact-form { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:2rem; }
+        .form-group { margin-bottom:1.2rem; }
+        .form-group label { display:block; font-size:0.82rem; font-weight:600; margin-bottom:0.4rem; }
+        .form-group input, .form-group textarea, .form-group select { width:100%; padding:0.75rem 1rem; border:1.5px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); font-family:'DM Sans',sans-serif; font-size:0.9rem; transition:border-color 0.2s; }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline:none; border-color:var(--accent); }
+        .form-group textarea { resize:vertical; min-height:120px; }
+        .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+        .btn-submit { width:100%; padding:0.9rem; background:var(--accent); color:#fff; border:none; border-radius:8px; font-family:'DM Sans',sans-serif; font-size:0.95rem; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:0.5rem; transition:background 0.2s,transform 0.2s; }
+        .btn-submit:hover { background:#333; transform:translateY(-1px); }
+        .form-success { display:none; text-align:center; padding:1rem; background:#f0fdf4; border-radius:8px; color:var(--accent-green); font-weight:600; }
+
+        /* FOOTER */
+        footer { background:var(--text); color:rgba(255,255,255,0.7); padding:2.5rem 5%; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
+        .footer-logo { font-family:'DM Serif Display',serif; font-size:1.1rem; color:#fff; }
+        .footer-logo span { color:var(--accent-warm); }
+        footer p { font-size:0.82rem; }
+
+        /* RESPONSIVE */
+        @media(max-width:900px) {
+            .hero { grid-template-columns:1fr; padding-top:100px; }
+            .hero-visual { align-items:stretch; }
+            .about-grid { grid-template-columns:1fr; gap:2rem; }
+            .contact-grid { grid-template-columns:1fr; gap:2rem; }
+            .nav-links { display:none; }
+            .mobile-btn { display:block; }
         }
-        
-        .project-card {
-            transition: transform 0.3s ease;
-        }
-        
-        .project-card:hover {
-            transform: translateY(-10px);
-        }
-        
-        .dark .skill-item:hover {
-            box-shadow: 0 10px 25px -5px rgba(255, 255, 255, 0.1);
-        }
-        
-        .new-badge {
-            position: absolute;
-            top: -5px;
-            right: -5px;
-            background: linear-gradient(45deg, #10B981, #34D399);
-            color: white;
-            font-size: 0.7rem;
-            padding: 2px 6px;
-            border-radius: 8px;
-            font-weight: 600;
-            animation: pulse 2s infinite;
-        }
-        
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.7; }
-        }
-        
-        /* Animations de base */
-        .animate-slide-in {
-            animation: slideIn 0.6s ease forwards;
-            opacity: 0;
-            transform: translateY(20px);
-            animation-play-state: paused;
-        }
-        
-        .animate-fade-in {
-            animation: fadeIn 0.8s ease forwards;
-            opacity: 0;
-            animation-play-state: paused;
-        }
-        
-        .animate-slide-left {
-            animation: slideLeft 0.6s ease forwards;
-            opacity: 0;
-            transform: translateX(-50px);
-            animation-play-state: paused;
-        }
-        
-        .animate-slide-right {
-            animation: slideRight 0.6s ease forwards;
-            opacity: 0;
-            transform: translateX(50px);
-            animation-play-state: paused;
-        }
-        
-        .animate-scale {
-            animation: scale 0.5s ease forwards;
-            opacity: 0;
-            transform: scale(0.8);
-            animation-play-state: paused;
-        }
-        
-        .animate-bounce-in {
-            animation: bounceIn 0.8s cubic-bezier(0.215, 0.610, 0.355, 1.000) forwards;
-            opacity: 0;
-            transform: scale(0.3);
-            animation-play-state: paused;
-        }
-        
-        .animate-flip {
-            animation: flip 0.8s ease forwards;
-            backface-visibility: hidden;
-            opacity: 0;
-            transform: perspective(400px) rotateY(90deg);
-            animation-play-state: paused;
-        }
-        
-        /* Animation keyframes */
-        @keyframes slideIn {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        @keyframes fadeIn {
-            to {
-                opacity: 1;
-            }
-        }
-        
-        @keyframes slideLeft {
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-        
-        @keyframes slideRight {
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-        
-        @keyframes scale {
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-        
-        @keyframes bounceIn {
-            0% {
-                opacity: 0;
-                transform: scale(0.3);
-            }
-            20% {
-                transform: scale(1.1);
-            }
-            40% {
-                transform: scale(0.9);
-            }
-            60% {
-                opacity: 1;
-                transform: scale(1.03);
-            }
-            80% {
-                transform: scale(0.97);
-            }
-            100% {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-        
-        @keyframes flip {
-            to {
-                opacity: 1;
-                transform: perspective(400px) rotateY(0);
-            }
-        }
-        
-        /* Animations pour groupes d'éléments (staggered effect) */
-        .stagger-group .stagger-item {
-            opacity: 0;
-            animation-fill-mode: forwards;
-            animation-play-state: paused;
-        }
-        
-        /* Styles pour modal admin */
-        .admin-modal {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.5);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 50;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
-        }
-        
-        .admin-modal.active {
-            opacity: 1;
-            visibility: visible;
-        }
-        
-        .admin-panel {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 60;
-            display: none;
-        }
-        
-        .admin-panel.active {
-            display: flex;
-        }
-        
-        /* Spin loader */
-        .loader {
-            border: 4px solid rgba(0, 0, 0, 0.1);
-            border-left-color: #5D5CDE;
-            border-radius: 50%;
-            width: 24px;
-            height: 24px;
-            animation: spin 1s linear infinite;
-        }
-        
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+        @media(max-width:600px) {
+            section { padding:64px 4%; }
+            .hero { padding:90px 4% 60px; }
+            .hero-mini-cards { grid-template-columns:1fr; }
+            .about-values { grid-template-columns:1fr; }
+            .form-row { grid-template-columns:1fr; }
         }
     </style>
 </head>
-<body class="bg-light dark:bg-dark text-gray-800 dark:text-gray-200">
-    <!-- Navigation -->
-    <nav class="fixed top-0 left-0 w-full z-50 bg-white/90 dark:bg-dark/90 backdrop-blur-sm shadow-lg">
-        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
-            <div class="font-bold text-xl text-primary">David<span class="text-gray-800 dark:text-white">.Kini</span></div>
-            <div class="hidden md:flex space-x-8">
-                <a href="#home" class="hover:text-primary transition">Accueil</a>
-                <a href="#skills" class="hover:text-primary transition">Compétences</a>
-                <a href="#education" class="hover:text-primary transition">Formation</a>
-                <a href="#projects" class="hover:text-primary transition">Projets</a>
-                <a href="#contact" class="hover:text-primary transition">Contact</a>
-            </div>
-            <div class="flex items-center space-x-4">
-                <!-- Bouton Mode Sombre/Clair -->
-                <button id="themeToggle" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition">
-                    <i class="fas fa-sun text-yellow-500 dark:hidden"></i>
-                    <i class="fas fa-moon text-blue-300 hidden dark:block"></i>
-                </button>
-                <!-- Bouton Menu Mobile -->
-                <button id="mobileMenuBtn" class="md:hidden text-gray-800 dark:text-white">
-                    <i class="fas fa-bars text-xl"></i>
-                </button>
-            </div>
-        </div>
-        <div id="mobileMenu" class="hidden md:hidden">
-            <div class="px-4 py-3 bg-white dark:bg-dark shadow-md flex flex-col space-y-3">
-                <a href="#home" class="hover:text-primary transition">Accueil</a>
-                <a href="#skills" class="hover:text-primary transition">Compétences</a>
-                <a href="#education" class="hover:text-primary transition">Formation</a>
-                <a href="#projects" class="hover:text-primary transition">Projets</a>
-                <a href="#contact" class="hover:text-primary transition">Contact</a>
-            </div>
-        </div>
-    </nav>
+<body>
 
-    <!-- Section Biographie -->
-    <section id="biographie" class="min-h-screen flex items-center justify-center py-20 px-4">
-        <div class="max-w-4xl mx-auto bg-white/10 backdrop-blur-lg rounded-2xl p-8 shadow-2xl transform hover:scale-105 transition-all duration-500">
-            <div class="text-center mb-12">
-                <h1 class="text-5xl font-bold mb-4 bg-gradient-to-r from-purple-600 to-blue-500 bg-clip-text text-transparent animate-pulse">
-                    David Kini
-                </h1>
-                <p class="text-2xl text-gray-600 dark:text-gray-300 italic">
-                    Architecte du Web & Alchimiste du Code
-                </p>
+<!-- NAV -->
+<nav>
+    <a href="#" class="nav-logo">Bienvenu<span>.Kini</span></a>
+    <ul class="nav-links">
+        <li><a href="#about">À propos</a></li>
+        <li><a href="#skills">Compétences</a></li>
+        <li><a href="#projects">Projets</a></li>
+        <li><a href="#vision">Vision</a></li>
+        <li><a href="#contact" class="nav-cta">Me contacter</a></li>
+    </ul>
+    <button class="mobile-btn" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">
+        <i class="fas fa-bars"></i>
+    </button>
+</nav>
+<div class="mobile-menu">
+    <a href="#about" onclick="this.closest('.mobile-menu').classList.remove('open')">À propos</a>
+    <a href="#skills" onclick="this.closest('.mobile-menu').classList.remove('open')">Compétences</a>
+    <a href="#projects" onclick="this.closest('.mobile-menu').classList.remove('open')">Projets</a>
+    <a href="#vision" onclick="this.closest('.mobile-menu').classList.remove('open')">Vision</a>
+    <a href="#contact" onclick="this.closest('.mobile-menu').classList.remove('open')">Me contacter</a>
+</div>
+
+<!-- HERO -->
+<section id="home" style="padding:0;">
+    <div class="hero">
+        <div class="hero-text">
+            <div class="hero-badge reveal"><span class="dot"></span> Disponible pour des projets</div>
+            <h1 class="hero-title reveal delay-1">Développeur <em>Full Stack</em> & Intégrateur IA</h1>
+            <p class="hero-subtitle reveal delay-2">Je conçois des solutions digitales complètes — du web au mobile, du front-end au back-end — avec une spécialité en applications offline et intégration d'IA locale. Basé à Boma, RDC.</p>
+            <div class="hero-btns reveal delay-3">
+                <a href="#projects" class="btn-primary"><i class="fas fa-rocket"></i> Voir mes projets</a>
+                <a href="#contact" class="btn-secondary"><i class="fas fa-envelope"></i> Me contacter</a>
             </div>
-            
-            <div class="space-y-6 text-lg leading-relaxed">
-                <p class="animate-fade-in">
-                    Dans l'univers numérique où chaque ligne de code raconte une histoire, je suis le conteur qui transforme des idées en expériences digitales extraordinaires. Mon parcours n'est pas celui d'un simple développeur, mais celui d'un explorateur passionné qui a fait de la technologie son terrain de jeu.
-                </p>
-                
-                <p class="animate-slide-in">
-                    Mon aventure a commencé dans les profondeurs du code, où j'ai découvert que chaque bug était une opportunité d'apprentissage, chaque challenge une chance de repousser les limites. Aujourd'hui, je ne me contente pas de créer des sites web - je sculpte des expériences digitales qui laissent une empreinte mémorable.
-                </p>
-                
-                <p class="animate-slide-right">
-                    Mon approche unique combine une expertise technique pointue avec une créativité sans limites. Je ne suis pas simplement un développeur, je suis un architecte qui construit des ponts entre la technologie et l'expérience utilisateur, entre la fonctionnalité et l'esthétique.
-                </p>
-                
-                <div class="mt-8 p-6 bg-gradient-to-r from-purple-500/20 to-blue-500/20 rounded-xl">
-                    <h2 class="text-2xl font-bold mb-4 text-center">Ma Philosophie</h2>
-                    <p class="text-center italic">
-                        "Le code n'est pas juste une série de caractères, c'est une poésie qui donne vie à des rêves digitaux."
-                    </p>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-card-main reveal-right delay-1">
+                <!-- PHOTO PROFIL - correctement fermée -->
+                <div class="hero-avatar">
+                    <img src="image/profil.jpeg" alt="Bienvenu Kini"
+                         onerror="this.style.display='none'; this.parentNode.innerHTML='<span class=\'hero-avatar-fallback\'>BK</span>';">
+                </div>
+                <h3>Bienvenu Kini</h3>
+                <p>Développeur Web · Mobile · IA Offline</p>
+                <div class="tech-pills">
+                    <span class="tech-pill">PHP</span>
+                    <span class="tech-pill">JavaScript</span>
+                    <span class="tech-pill">MySQL</span>
+                    <span class="tech-pill">Cordova</span>
+                    <span class="tech-pill">Python</span>
+                    <span class="tech-pill">Ollama IA</span>
+                    <span class="tech-pill">Flutter</span>
+                    <span class="tech-pill">Bootstrap</span>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat"><div class="stat-num">7+</div><div class="stat-label">Projets</div></div>
+                    <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Techs</div></div>
+                    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Offline Ready</div></div>
                 </div>
             </div>
-            
-            <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="p-4 bg-white/5 rounded-lg text-center transform hover:scale-110 transition-all duration-300">
-                    <i class="fas fa-code text-3xl mb-3 text-purple-500"></i>
-                    <h3 class="font-bold">Innovation</h3>
-                    <p class="text-sm">Pushing boundaries</p>
+            <div class="hero-mini-cards reveal-right delay-3">
+                <div class="mini-card">
+                    <div class="mini-card-icon green"><i class="fas fa-brain"></i></div>
+                    <div><h4>IA Locale</h4><p>Ollama + Coqui TTS</p></div>
                 </div>
-                <div class="p-4 bg-white/5 rounded-lg text-center transform hover:scale-110 transition-all duration-300">
-                    <i class="fas fa-paint-brush text-3xl mb-3 text-blue-500"></i>
-                    <h3 class="font-bold">Créativité</h3>
-                    <p class="text-sm">Thinking outside the box</p>
+                <div class="mini-card">
+                    <div class="mini-card-icon orange"><i class="fas fa-mobile-alt"></i></div>
+                    <div><h4>Mobile</h4><p>Flutter · Cordova</p></div>
                 </div>
-                <div class="p-4 bg-white/5 rounded-lg text-center transform hover:scale-110 transition-all duration-300">
-                    <i class="fas fa-rocket text-3xl mb-3 text-pink-500"></i>
-                    <h3 class="font-bold">Excellence</h3>
-                    <p class="text-sm">Beyond expectations</p>
+                <div class="mini-card">
+                    <div class="mini-card-icon blue"><i class="fas fa-server"></i></div>
+                    <div><h4>Réseau LAN</h4><p>Windows Server · PXE</p></div>
+                </div>
+                <div class="mini-card">
+                    <div class="mini-card-icon purple"><i class="fas fa-chart-line"></i></div>
+                    <div><h4>Investissement</h4><p>Plateforme en ligne</p></div>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Hero Section -->
-    <section id="home" class="min-h-screen pt-20 flex items-center">
-        <div class="container mx-auto px-4 py-16">
-            <div class="flex flex-col md:flex-row items-center">
-                <div class="md:w-1/2 animate-slide-left" style="animation-delay: 0.2s;">
-                    <h1 class="text-4xl md:text-5xl font-bold mb-4">David <span class="text-primary">Kini</span></h1>
-                    <h2 class="text-2xl md:text-3xl font-medium mb-6">Développeur Web & Maintenance Informatique</h2>
-                    <p class="text-lg mb-8 dark:text-gray-300">Passionné par la technologie et le développement informatique. Expert en résolution de problèmes techniques et création d'applications web innovantes. Récemment formé en Java pour élargir mes compétences en programmation.</p>
-                    <div class="flex space-x-4">
-                        <a href="#contact" class="px-6 py-3 bg-primary hover:bg-primaryDark text-white rounded-lg transition shadow-lg animate-bounce-in" style="animation-delay: 0.8s;">Me contacter</a>
-                        <a href="#projects" class="px-6 py-3 border border-primary text-primary hover:bg-primary hover:text-white rounded-lg transition animate-bounce-in" style="animation-delay: 1s;">Voir mes projets</a>
-                    </div>
-                </div>
-                <div class="md:w-1/2 mt-10 md:mt-0 flex justify-center animate-slide-right" style="animation-delay: 0.4s;">
-                    <!-- Remplacez l'image par votre photo personnelle -->
-                    <div class="relative h-80 w-80 rounded-full overflow-hidden bg-gradient-to-br from-primary to-blue-400 flex items-center justify-center shadow-xl">
-                        <img id="profile-image" src="image/verstepro.jpeg" alt="David Kini" class="w-full h-full object-cover" />
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<div class="divider"></div>
 
-    <!-- Skills Section -->
-    <section id="skills" class="py-20 bg-gray-50 dark:bg-gray-900">
-        <div class="container mx-auto px-4">
-            <h2 class="text-3xl font-bold text-center mb-16 animate-fade-in">Mes Compétences</h2>
-            
-            <div class="mb-16 animate-fade-in" style="animation-delay: 0.2s;">
-                <h3 class="text-2xl font-semibold mb-8 text-center">Développement Web</h3>
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 stagger-group">
-                    <div class="skill-item bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md text-center stagger-item animate-scale" style="animation-delay: 0.1s;">
-                        <i class="fab fa-html5 text-4xl text-orange-500 mb-4"></i>
-                        <h4 class="font-medium">HTML</h4>
-                    </div>
-                    <div class="skill-item bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md text-center stagger-item animate-scale" style="animation-delay: 0.2s;">
-                        <i class="fab fa-css3-alt text-4xl text-blue-500 mb-4"></i>
-                        <h4 class="font-medium">CSS</h4>
-                    </div>
-                    <div class="skill-item bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md text-center stagger-item animate-scale" style="animation-delay: 0.3s;">
-                        <i class="fab fa-js text-4xl text-yellow-500 mb-4"></i>
-                        <h4 class="font-medium">JavaScript</h4>
-                    </div>
-                    <div class="skill-item bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md text-center stagger-item animate-scale" style="animation-delay: 0.4s;">
-                        <i class="fab fa-php text-4xl text-purple-500 mb-4"></i>
-                        <h4 class="font-medium">PHP</h4>
-                    </div>
+<!-- ABOUT -->
+<section id="about">
+    <div class="section-inner">
+        <div class="about-grid">
+            <div class="about-text">
+                <span class="section-eyebrow reveal">À propos</span>
+                <h2 class="section-title reveal delay-1">Passionné par le code,<br>engagé pour l'Afrique</h2>
+                <div class="reveal delay-2">
+                    <p>Je suis un développeur web & mobile passionné par la création de solutions digitales utiles, performantes et accessibles — même hors ligne. Je conçois des systèmes complets du front-end au back-end, avec une forte orientation vers les applications locales adaptées aux environnements à faible connectivité.</p>
+                    <p>Je travaille sur des projets innovants combinant développement web, intelligence artificielle locale et applications métier. Mon objectif : rendre la technologie accessible à tous, partout en Afrique.</p>
+                    <p>Basé à Boma, République Démocratique du Congo, je suis actuellement en L2 Maintenance Informatique à l'ISTA.</p>
                 </div>
             </div>
-
-            <div class="mb-16 animate-fade-in" style="animation-delay: 0.25s;">
-                <h3 class="text-2xl font-semibold mb-8 text-center">Frameworks & Outils Web</h3>
-                <div class="grid grid-cols-2 md:grid-cols-3 gap-6 stagger-group">
-                    <div class="skill-item bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md text-center stagger-item animate-scale" style="animation-delay: 0.1s;">
-                        <i class="fab fa-bootstrap text-4xl text-purple-600 mb-4"></i>
-                        <h4 class="font-medium">Bootstrap</h4>
+            <div class="reveal-right delay-2">
+                <div class="about-values">
+                    <div class="value-item v1">
+                        <i class="fas fa-wifi-slash"></i>
+                        <h4>Offline First</h4>
+                        <p>Applications 100% fonctionnelles sans internet</p>
                     </div>
-                    <div class="skill-item bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md text-center stagger-item animate-scale" style="animation-delay: 0.2s;">
-                        <i class="fab fa-js-square text-4xl text-blue-600 mb-4"></i>
-                        <h4 class="font-medium">jQuery</h4>
+                    <div class="value-item v2">
+                        <i class="fas fa-layer-group"></i>
+                        <h4>Full Stack</h4>
+                        <p>Du front-end au back-end, systèmes complets</p>
                     </div>
-                    <div class="skill-item bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md text-center stagger-item animate-scale" style="animation-delay: 0.3s;">
-                        <i class="fas fa-code text-4xl text-gray-600 mb-4"></i>
-                        <h4 class="font-medium">AJAX</h4>
+                    <div class="value-item v3">
+                        <i class="fas fa-robot"></i>
+                        <h4>IA Intégrée</h4>
+                        <p>Modèles locaux, synthèse vocale, smart apps</p>
                     </div>
-                </div>
-            </div>
-            
-            <div class="mb-16 animate-fade-in" style="animation-delay: 0.3s;">
-                <h3 class="text-2xl font-semibold mb-8 text-center">Bases de Données</h3>
-                <div class="grid grid-cols-2 md:grid-cols-3 gap-6 stagger-group">
-                    <div class="skill-item bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md text-center stagger-item animate-scale" style="animation-delay: 0.1s;">
-                        <i class="fas fa-database text-4xl text-blue-600 mb-4"></i>
-                        <h4 class="font-medium">SQL Server</h4>
-                    </div>
-                    <div class="skill-item bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md text-center stagger-item animate-scale" style="animation-delay: 0.2s;">
-                        <i class="fas fa-database text-4xl text-orange-600 mb-4"></i>
-                        <h4 class="font-medium">MySQL</h4>
-                    </div>
-                    <div class="skill-item bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md text-center stagger-item animate-scale" style="animation-delay: 0.3s;">
-                        <i class="fas fa-server text-4xl text-gray-600 mb-4"></i>
-                        <h4 class="font-medium">Administration DB</h4>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="mb-16 animate-fade-in" style="animation-delay: 0.4s;">
-                <h3 class="text-2xl font-semibold mb-8 text-center">Langages de Programmation</h3>
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 stagger-group">
-                    <div class="skill-item bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md text-center stagger-item animate-scale" style="animation-delay: 0.1s;">
-                        <i class="fas fa-code text-4xl text-blue-700 mb-4"></i>
-                        <h4 class="font-medium">C</h4>
-                    </div>
-                    <div class="skill-item bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md text-center stagger-item animate-scale" style="animation-delay: 0.2s;">
-                        <i class="fab fa-python text-4xl text-green-600 mb-4"></i>
-                        <h4 class="font-medium">Python</h4>
-                    </div>
-                    <div class="skill-item bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md text-center stagger-item animate-scale relative" style="animation-delay: 0.3s;">
-                        <div class="new-badge">Nouveau!</div>
-                        <i class="fab fa-java text-4xl text-red-600 mb-4"></i>
-                        <h4 class="font-medium">Java</h4>
-                    </div>
-                    <div class="skill-item bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md text-center stagger-item animate-scale" style="animation-delay: 0.4s;">
-                        <i class="fab fa-android text-4xl text-green-500 mb-4"></i>
-                        <h4 class="font-medium">Kotlin</h4>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="animate-fade-in" style="animation-delay: 0.5s;">
-                <h3 class="text-2xl font-semibold mb-8 text-center">Autres Compétences</h3>
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 stagger-group">
-                    <div class="skill-item bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md text-center stagger-item animate-scale" style="animation-delay: 0.1s;">
-                        <i class="fas fa-network-wired text-4xl text-indigo-600 mb-4"></i>
-                        <h4 class="font-medium">Réseaux</h4>
-                    </div>
-                    <div class="skill-item bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md text-center stagger-item animate-scale" style="animation-delay: 0.2s;">
-                        <i class="fas fa-tools text-4xl text-red-500 mb-4"></i>
-                        <h4 class="font-medium">Maintenance</h4>
-                    </div>
-                    <div class="skill-item bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md text-center stagger-item animate-scale" style="animation-delay: 0.3s;">
-                        <i class="fas fa-mobile-alt text-4xl text-gray-700 mb-4"></i>
-                        <h4 class="font-medium">Dépannage Mobile</h4>
-                    </div>
-                    <div class="skill-item bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md text-center stagger-item animate-scale" style="animation-delay: 0.4s;">
-                        <i class="fas fa-video text-4xl text-purple-600 mb-4"></i>
-                        <h4 class="font-medium">Montage Vidéo</h4>
+                    <div class="value-item v4">
+                        <i class="fas fa-globe-africa"></i>
+                        <h4>Impact Local</h4>
+                        <p>Solutions adaptées au contexte africain</p>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Education Section -->
-    <section id="education" class="py-20">
-        <div class="container mx-auto px-4">
-            <h2 class="text-3xl font-bold text-center mb-16 animate-fade-in">Formation</h2>
-            
-            <div class="max-w-3xl mx-auto">
-                <div class="timeline-item pl-10 pb-10 animate-slide-right" style="animation-delay: 0.2s;">
-                    <div class="timeline-dot"></div>
-                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
-                        <h3 class="text-xl font-semibold mb-2">L2 en Maintenance Informatique</h3>
-                        <p class="text-primary font-medium">ISTA - Actuellement</p>
-                        <p class="mt-3 dark:text-gray-300">Formation approfondie en maintenance des systèmes informatiques, réseaux et dépannage. Apprentissage récent de Java pour la programmation orientée objet.</p>
-                    </div>
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+    <div class="section-inner">
+        <div class="section-header">
+            <span class="section-eyebrow reveal">Compétences</span>
+            <h2 class="section-title reveal delay-1">Technologies maîtrisées</h2>
+            <p class="section-desc reveal delay-2">Un stack complet couvrant le web, le mobile, les systèmes réseau et l'intelligence artificielle.</p>
+        </div>
+        <div class="skills-categories">
+            <div class="reveal">
+                <div class="skill-category-title"><i class="fas fa-code web"></i> Développement Web</div>
+                <div class="skills-grid">
+                    <span class="skill-tag"><i class="fab fa-html5" style="color:#e34f26"></i> HTML5</span>
+                    <span class="skill-tag"><i class="fab fa-css3-alt" style="color:#264de4"></i> CSS3</span>
+                    <span class="skill-tag"><i class="fab fa-js" style="color:#f7df1e"></i> JavaScript</span>
+                    <span class="skill-tag"><i class="fab fa-php" style="color:#8892be"></i> PHP</span>
+                    <span class="skill-tag"><i class="fab fa-bootstrap" style="color:#7952b3"></i> Bootstrap</span>
+                    <span class="skill-tag"><i class="fas fa-database" style="color:#4479a1"></i> MySQL</span>
+                    <span class="skill-tag"><i class="fas fa-code" style="color:#888"></i> AJAX / jQuery</span>
+                    <span class="skill-tag"><i class="fas fa-server" style="color:#336791"></i> SQL Server</span>
                 </div>
-                
-                <div class="timeline-item pl-10 pb-10 animate-slide-right" style="animation-delay: 0.4s;">
-                    <div class="timeline-dot"></div>
-                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
-                        <h3 class="text-xl font-semibold mb-2">Diplôme d'État</h3>
-                        <p class="text-primary font-medium">CS Boboto - 2023</p>
-                        <p class="mt-3 dark:text-gray-300">Obtention du diplôme d'État en informatique de gestion.</p>
-                    </div>
+            </div>
+            <div class="reveal delay-1">
+                <div class="skill-category-title"><i class="fas fa-mobile-alt mob"></i> Développement Mobile & Desktop</div>
+                <div class="skills-grid">
+                    <span class="skill-tag"><i class="fas fa-feather" style="color:#54c5f8"></i> Flutter</span>
+                    <span class="skill-tag"><i class="fab fa-android" style="color:#3ddc84"></i> Kotlin</span>
+                    <span class="skill-tag"><i class="fab fa-java" style="color:#5382a1"></i> Java Android</span>
+                    <span class="skill-tag"><i class="fas fa-mobile" style="color:#e8703a"></i> Cordova</span>
+                    <span class="skill-tag"><i class="fas fa-desktop" style="color:#9feaf9"></i> Electron</span>
                 </div>
-                
-                <div class="timeline-item pl-10 pb-10 animate-slide-right" style="animation-delay: 0.6s;">
-                    <div class="timeline-dot"></div>
-                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
-                        <h3 class="text-xl font-semibold mb-2">Certificat d'Études Primaires</h3>
-                        <p class="text-primary font-medium">2016</p>
-                        <p class="mt-3 dark:text-gray-300">Obtention du certificat d'études primaires.</p>
-                    </div>
+            </div>
+            <div class="reveal delay-2">
+                <div class="skill-category-title"><i class="fas fa-server sys"></i> Systèmes & Réseaux</div>
+                <div class="skills-grid">
+                    <span class="skill-tag"><i class="fas fa-network-wired" style="color:#c8632a"></i> Configuration LAN</span>
+                    <span class="skill-tag"><i class="fas fa-ethernet" style="color:#c8632a"></i> PXE Boot</span>
+                    <span class="skill-tag"><i class="fab fa-windows" style="color:#0078d4"></i> Windows Server</span>
+                    <span class="skill-tag"><i class="fas fa-cloud-download-alt" style="color:#c8632a"></i> Déploiement Offline</span>
+                    <span class="skill-tag"><i class="fas fa-shield-alt" style="color:#c8632a"></i> Sécurité (.env)</span>
+                    <span class="skill-tag"><i class="fab fa-github" style="color:#333"></i> Git / GitHub</span>
+                    <span class="skill-tag"><i class="fas fa-tools" style="color:#888"></i> Maintenance PC</span>
                 </div>
-                
-                <div class="timeline-item pl-10 animate-slide-right" style="animation-delay: 0.8s;">
-                    <div class="timeline-dot"></div>
-                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
-                        <h3 class="text-xl font-semibold mb-2">École Primaire</h3>
-                        <p class="text-primary font-medium">EP Leka - Terminé en 2016</p>
-                        <p class="mt-3 dark:text-gray-300">Formation primaire complétée avec succès.</p>
-                    </div>
+            </div>
+            <div class="reveal delay-3">
+                <div class="skill-category-title"><i class="fas fa-brain ai"></i> Intelligence Artificielle & Avancé</div>
+                <div class="skills-grid">
+                    <span class="skill-tag"><i class="fas fa-robot" style="color:#6941c6"></i> Ollama (LLMs locaux)</span>
+                    <span class="skill-tag"><i class="fas fa-microphone" style="color:#6941c6"></i> Coqui TTS</span>
+                    <span class="skill-tag"><i class="fab fa-python" style="color:#3572a5"></i> Python</span>
+                    <span class="skill-tag"><i class="fas fa-bolt" style="color:#6941c6"></i> Apps 100% Offline IA</span>
+                    <span class="skill-tag"><i class="fab fa-java" style="color:#5382a1"></i> Java</span>
+                    <span class="skill-tag"><i class="fas fa-credit-card" style="color:#6941c6"></i> APIs Paiement</span>
+                    <span class="skill-tag"><i class="fas fa-film" style="color:#888"></i> Montage Vidéo</span>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="py-20 bg-gray-50 dark:bg-gray-900">
-        <div class="container mx-auto px-4">
-            <h2 class="text-3xl font-bold text-center mb-16 animate-fade-in">Mes Projets</h2>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                <div class="project-card bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-lg animate-flip" style="animation-delay: 0.2s;">
-                    <div class="h-48 bg-gradient-to-r from-blue-500 to-primary flex items-center justify-center">
-                        <i class="fas fa-university text-white text-5xl"></i>
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+    <div class="section-inner">
+        <div class="section-header">
+            <span class="section-eyebrow reveal">Projets</span>
+            <h2 class="section-title reveal delay-1">Ce que j'ai construit</h2>
+            <p class="section-desc reveal delay-2">Des solutions réelles, pour des besoins réels.</p>
+        </div>
+        <div class="projects-grid">
+
+            <div class="project-card reveal delay-1">
+                <div class="project-banner ist" style="position:relative;">
+                    <i class="fas fa-graduation-cap" style="color:rgba(255,255,255,0.85);"></i>
+                </div>
+                <div class="project-card-body">
+                    <h3>Site Web IST Boma</h3>
+                    <p>Site web complet pour l'Institut Supérieur Technique de Boma. Interface moderne et responsive avec système de gestion de contenu.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">HTML/CSS</span><span class="project-tag">PHP</span>
+                        <span class="project-tag">MySQL</span><span class="project-tag">Bootstrap</span><span class="project-tag">jQuery</span>
                     </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-semibold mb-2">Site Web IST Boma</h3>
-                        <p class="text-gray-600 dark:text-gray-300 mb-4">Site web complet pour l'Institut Supérieur Technique de Boma. Interface moderne et responsive avec système de gestion de contenu.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="px-3 py-1 bg-orange-100 dark:bg-orange-900 text-orange-800 dark:text-orange-200 rounded-full text-sm">HTML</span>
-                            <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-full text-sm">CSS</span>
-                            <span class="px-3 py-1 bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 rounded-full text-sm">JavaScript</span>
-                            <span class="px-3 py-1 bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 rounded-full text-sm">PHP</span>
-                            <span class="px-3 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 rounded-full text-sm">MySQL</span>
-                            <span class="px-3 py-1 bg-indigo-100 dark:bg-indigo-900 text-indigo-800 dark:text-indigo-200 rounded-full text-sm">Bootstrap</span>
-                            <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-full text-sm">jQuery</span>
+                    <div class="project-meta">
+                        <span class="status-badge done"><span class="dot"></span> En ligne</span>
+                        <a href="https://ist-boma.com" target="_blank" class="project-link">Visiter <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card reveal delay-2">
+                <div class="project-banner congo" style="position:relative;">
+                    <i class="fas fa-landmark" style="color:rgba(255,255,255,0.85);"></i>
+                    <span class="major-badge">MAJEUR</span>
+                </div>
+                <div class="project-card-body">
+                    <h3>Mémoire du Congo</h3>
+                    <p>Plateforme interactive dédiée à la préservation de l'histoire et du patrimoine congolais. Archives, carte interactive, frise chronologique, musées virtuels.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">PHP</span><span class="project-tag">MySQL</span>
+                        <span class="project-tag">JavaScript</span><span class="project-tag">IA locale</span>
+                    </div>
+                    <div class="project-meta">
+                        <span class="status-badge wip"><span class="dot"></span> En cours</span>
+                        <span class="private-badge"><i class="fas fa-lock"></i> Privé</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card reveal delay-3">
+                <div class="project-banner dab">
+                    <i class="fas fa-industry" style="color:rgba(255,255,255,0.85);"></i>
+                </div>
+                <div class="project-card-body">
+                    <h3>Gestion DAB Mousse</h3>
+                    <p>Système complet pour gérer une activité de production : fabrication, dépenses, bénéfices/pertes, ventes, dettes et objectifs financiers.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">PHP</span><span class="project-tag">MySQL</span><span class="project-tag">Bootstrap</span>
+                    </div>
+                    <div class="project-meta">
+                        <span class="status-badge done"><span class="dot"></span> Livré</span>
+                        <span class="private-badge"><i class="fas fa-lock"></i> Privé</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card reveal delay-1">
+                <div class="project-banner defi">
+                    <i class="fas fa-qrcode" style="color:rgba(255,255,255,0.85);"></i>
+                </div>
+                <div class="project-card-body">
+                    <h3>Présence DEFI DEV</h3>
+                    <p>Système de présence par QR code : génération par agent, scan automatique, calcul des retards et gestion des pénalités salariales.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">PHP</span><span class="project-tag">QR Code</span><span class="project-tag">MySQL</span>
+                    </div>
+                    <div class="project-meta">
+                        <span class="status-badge done"><span class="dot"></span> Livré</span>
+                        <span class="private-badge"><i class="fas fa-lock"></i> Privé</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card reveal delay-2">
+                <div class="project-banner church">
+                    <i class="fas fa-praying-hands" style="color:rgba(255,255,255,0.85);"></i>
+                </div>
+                <div class="project-card-body">
+                    <h3>App d'Intercession – Église</h3>
+                    <p>Application mobile communautaire offline : prières anonymes, versets bibliques, discussions locales sans internet via Cordova.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Cordova</span><span class="project-tag">JavaScript</span><span class="project-tag">Offline</span>
+                    </div>
+                    <div class="project-meta">
+                        <span class="status-badge done"><span class="dot"></span> Livré</span>
+                        <span class="private-badge"><i class="fas fa-lock"></i> Privé</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card reveal delay-3">
+                <div class="project-banner lan">
+                    <i class="fas fa-server" style="color:rgba(255,255,255,0.85);"></i>
+                </div>
+                <div class="project-card-body">
+                    <h3>Réseau Local Gaming</h3>
+                    <p>Infrastructure LAN type salle de jeux : serveur central Windows Server, machines clientes, jeux exécutés depuis le serveur, 100% offline.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Windows Server</span><span class="project-tag">LAN</span><span class="project-tag">PXE Boot</span>
+                    </div>
+                    <div class="project-meta">
+                        <span class="status-badge done"><span class="dot"></span> Déployé</span>
+                        <span class="private-badge"><i class="fas fa-lock"></i> Privé</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card reveal delay-1">
+                <div class="project-banner invest">
+                    <i class="fas fa-chart-line" style="color:rgba(255,255,255,0.85);"></i>
+                </div>
+                <div class="project-card-body">
+                    <h3>Système d'Investissement en Ligne</h3>
+                    <p>Plateforme de gestion et suivi d'investissements : dépôt, portefeuille, intégration paiement Visa/crypto, tableau de bord investisseur.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">PHP</span><span class="project-tag">MySQL</span>
+                        <span class="project-tag">API Paiement</span><span class="project-tag">JavaScript</span>
+                    </div>
+                    <div class="project-meta">
+                        <span class="status-badge wip"><span class="dot"></span> En cours</span>
+                        <span class="private-badge"><i class="fas fa-lock"></i> Privé</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- VISION -->
+<section id="vision">
+    <div class="section-inner">
+        <div class="section-header">
+            <span class="section-eyebrow reveal">Vision & Objectifs</span>
+            <h2 class="section-title reveal delay-1">Ce vers quoi je tends</h2>
+            <p class="section-desc reveal delay-2">Des ambitions ancrées dans la réalité africaine, portées par la passion de la technologie.</p>
+        </div>
+        <div class="vision-grid">
+            <div class="vision-card reveal delay-1">
+                <div class="vision-icon g"><i class="fas fa-globe-africa"></i></div>
+                <h3>Accessibilité en Afrique</h3>
+                <p>Créer des solutions digitales accessibles à toute l'Afrique, adaptées aux réalités locales en termes de connectivité et d'infrastructure.</p>
+            </div>
+            <div class="vision-card reveal delay-2">
+                <div class="vision-icon o"><i class="fas fa-wifi-slash"></i></div>
+                <h3>Indépendance Internet</h3>
+                <p>Développer des systèmes qui fonctionnent parfaitement sans dépendance à Internet — offline first, toujours.</p>
+            </div>
+            <div class="vision-card reveal delay-3">
+                <div class="vision-icon b"><i class="fas fa-rocket"></i></div>
+                <h3>Produits Innovants</h3>
+                <p>Lancer des produits et services numériques innovants qui répondent aux besoins réels des entreprises et communautés locales.</p>
+            </div>
+            <div class="vision-card reveal delay-4">
+                <div class="vision-icon p"><i class="fas fa-brain"></i></div>
+                <h3>Expert IA + Métier</h3>
+                <p>Devenir expert en intégration d'intelligence artificielle dans des applications métier — pour des solutions intelligentes accessibles à tous.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+    <div class="section-inner">
+        <div class="section-header">
+            <span class="section-eyebrow reveal">Contact</span>
+            <h2 class="section-title reveal delay-1">Travaillons ensemble</h2>
+        </div>
+        <div class="contact-grid">
+            <div class="reveal-left delay-1">
+                <h3 style="font-family:'DM Serif Display',serif; font-size:1.5rem; margin-bottom:0.8rem;">Disponible pour vos projets</h3>
+                <p style="color:var(--text-soft); line-height:1.7; margin-bottom:2rem;">Que ce soit pour un site web, une application mobile, un système de gestion métier ou une solution IA locale — je suis là pour construire avec vous.</p>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <p>Email</p>
+                            <p><a href="mailto:bienvenukini77@gmail.com">bienvenukini77@gmail.com</a></p>
                         </div>
-                        <a href="https://ist-boma.com" target="_blank" class="text-primary hover:underline flex items-center gap-2">
-                            <span>Visiter le site</span>
-                            <i class="fas fa-external-link-alt"></i>
-                        </a>
                     </div>
-                </div>
-                
-                <div class="project-card bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-lg animate-flip" style="animation-delay: 0.4s;">
-                    <div class="h-48 bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center">
-                        <i class="fas fa-file-export text-white text-5xl"></i>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-semibold mb-2">Convertisseur PDF-Word</h3>
-                        <p class="text-gray-600 dark:text-gray-300 mb-4">Logiciel de bureau développé en Java pour la conversion bidirectionnelle de fichiers PDF vers Word et Word vers PDF. Interface utilisateur intuitive.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="px-3 py-1 bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 rounded-full text-sm">Java</span>
-                            <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-full text-sm">Swing</span>
-                            <span class="px-3 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 rounded-full text-sm">Apache POI</span>
-                            <span class="px-3 py-1 bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 rounded-full text-sm">iText</span>
+                    <div class="contact-item">
+                        <div class="contact-item-icon"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <p>Téléphone</p>
+                            <p><a href="tel:+243853110527">+243 853 110 527 · +243 858 275 549</a></p>
                         </div>
-                        <div class="flex items-center gap-2 text-gray-600 dark:text-gray-400">
-                            <i class="fas fa-desktop"></i>
-                            <span>Projet en local</span>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <p>Localisation</p>
+                            <p>Boma, République Démocratique du Congo</p>
                         </div>
                     </div>
                 </div>
+                <div class="socials">
+                    <a href="https://www.facebook.com/bivins.david" target="_blank" class="social-btn fb" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/david.developpeur" target="_blank" class="social-btn ig" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/243910072841" target="_blank" class="social-btn wa" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://youtube.com/@bienvenukini2527" target="_blank" class="social-btn yt" title="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="https://www.linkedin.com/" target="_blank" class="social-btn li" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://github.com/" target="_blank" class="social-btn gh" title="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://t.me/votreutilisateur" target="_blank" class="social-btn tg" title="Telegram"><i class="fab fa-telegram-plane"></i></a>
+                </div>
             </div>
-            
-            <div class="text-center mt-12 animate-fade-in" style="animation-delay: 0.6s;">
-                <p class="text-gray-600 dark:text-gray-400 mb-4">D'autres projets sont en cours de développement...</p>
-                <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 bg-primary hover:bg-primaryDark text-white rounded-lg transition shadow-lg">
-                    <span>Discuter d'un projet</span>
-                    <i class="fas fa-arrow-right"></i>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-20">
-        <div class="container mx-auto px-4">
-            <h2 class="text-3xl font-bold text-center mb-16 animate-fade-in">Me Contacter</h2>
-            
-            <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
-                <div class="animate-slide-left" style="animation-delay: 0.2s;">
-                    <h3 class="text-2xl font-semibold mb-6">Contactez-moi</h3>
-                    <p class="mb-8 dark:text-gray-300">N'hésitez pas à me contacter pour discuter de vos projets ou pour toute question concernant mes services.</p>
-                    
-                    <div class="space-y-4">
-                        <div class="flex items-center gap-4 animate-fade-in" style="animation-delay: 0.4s;">
-                            <div class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center">
-                                <i class="fas fa-envelope"></i>
+            <div class="reveal-right delay-2">
+                <div class="contact-form">
+                    <div id="form-success" class="form-success">
+                        <i class="fas fa-check-circle" style="font-size:1.5rem; margin-bottom:0.5rem; display:block;"></i>
+                        Message envoyé ! Je vous répondrai dès que possible.
+                    </div>
+                    <form id="contact-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fname">Prénom</label>
+                                <input type="text" id="fname" placeholder="Jean" required>
                             </div>
-                            <div>
-                                <p class="text-sm text-gray-600 dark:text-gray-400">Email</p>
-                                <p class="font-medium">bienvenukini77@gmail.com</p>
+                            <div class="form-group">
+                                <label for="lname">Nom</label>
+                                <input type="text" id="lname" placeholder="Dupont" required>
                             </div>
                         </div>
-                        
-                        <div class="flex items-center gap-4 animate-fade-in" style="animation-delay: 0.5s;">
-                            <div class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center">
-                                <i class="fas fa-phone"></i>
-                            </div>
-                            <div>
-                                <p class="text-sm text-gray-600 dark:text-gray-400">Téléphone</p>
-                                <a href="tel:+243853110527" class="font-medium hover:text-primary transition">+243 853 110 527 & +243 858 275 549</a>
-                            </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="jean@exemple.com" required>
                         </div>
-                        
-                        <div class="flex items-center gap-4 animate-fade-in" style="animation-delay: 0.6s;">
-                            <div class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center">
-                                <i class="fas fa-map-marker-alt"></i>
-                            </div>
-                            <div>
-                                <p class="text-sm text-gray-600 dark:text-gray-400">Localisation</p>
-                                <p class="font-medium">Boma, République Démocratique du Congo</p>
-                            </div>
+                        <div class="form-group">
+                            <label for="service">Type de projet</label>
+                            <select id="service">
+                                <option value="">Choisir...</option>
+                                <option>Site web</option>
+                                <option>Application mobile</option>
+                                <option>Application métier / gestion</option>
+                                <option>Intégration IA locale</option>
+                                <option>Système réseau / infrastructure</option>
+                                <option>Autre</option>
+                            </select>
                         </div>
-                    </div>
-                    
-                    <div class="mt-8 flex gap-4 stagger-group">
-                        <a href="https://www.facebook.com/bivins.david" target="_blank" class="w-10 h-10 bg-blue-600 hover:bg-blue-700 text-white rounded-full flex items-center justify-center transition stagger-item animate-bounce-in" style="animation-delay: 0.1s;">
-                            <i class="fab fa-facebook-f"></i>
-                        </a>
-                        <a href="https://twitter.com/" target="_blank" class="w-10 h-10 bg-blue-400 hover:bg-blue-500 text-white rounded-full flex items-center justify-center transition stagger-item animate-bounce-in" style="animation-delay: 0.2s;">
-                            <i class="fab fa-twitter"></i>
-                        </a>
-                        <a href="https://www.instagram.com/david.developpeur?igsh=YzljYTk1ODg3Zg==" target="_blank" class="w-10 h-10 bg-pink-600 hover:bg-pink-700 text-white rounded-full flex items-center justify-center transition stagger-item animate-bounce-in" style="animation-delay: 0.3s;">
-                            <i class="fab fa-instagram"></i>
-                        </a>
-                        <a href="https://www.linkedin.com/" target="_blank" class="w-10 h-10 bg-blue-700 hover:bg-blue-800 text-white rounded-full flex items-center justify-center transition stagger-item animate-bounce-in" style="animation-delay: 0.4s;">
-                            <i class="fab fa-linkedin-in"></i>
-                        </a>
-                        <a href="https://t.me/votreutilisateur" target="_blank" class="w-10 h-10 bg-blue-500 hover:bg-blue-600 text-white rounded-full flex items-center justify-center transition stagger-item animate-bounce-in" style="animation-delay: 0.5s;">
-                            <i class="fab fa-telegram-plane"></i>
-                        </a>
-                        <a href="https://wa.me/243910072841" target="_blank" class="w-10 h-10 bg-green-500 hover:bg-green-600 text-white rounded-full flex items-center justify-center transition stagger-item animate-bounce-in" style="animation-delay: 0.6s;">
-                            <i class="fab fa-whatsapp"></i>
-                        </a>
-                        <a href="https://youtube.com/@bienvenukini2527?si=VZdTKFqsGm0MzocE" target="_blank" class="w-10 h-10 bg-red-600 hover:bg-red-700 text-white rounded-full flex items-center justify-center transition stagger-item animate-bounce-in" style="animation-delay: 0.7s;">
-                            <i class="fab fa-youtube"></i>
-                        </a>
-                    </div>
-                </div>
-                
-                <div class="animate-slide-right" style="animation-delay: 0.3s;">
-                    <form action="#" method="post" class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-md">
-                        <div class="mb-4">
-                            <label for="name" class="block text-sm font-medium mb-2">Nom</label>
-                            <input type="text" id="name" name="name" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary bg-white dark:bg-gray-700 text-base" required>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" placeholder="Décrivez votre projet..." required></textarea>
                         </div>
-                        
-                        <div class="mb-4">
-                            <label for="email" class="block text-sm font-medium mb-2">Email</label>
-                            <input type="email" id="email" name="email" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary bg-white dark:bg-gray-700 text-base" required>
-                        </div>
-                        
-                        <div class="mb-4">
-                            <label for="subject" class="block text-sm font-medium mb-2">Sujet</label>
-                            <input type="text" id="subject" name="subject" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary bg-white dark:bg-gray-700 text-base" required>
-                        </div>
-                        
-                        <div class="mb-6">
-                            <label for="message" class="block text-sm font-medium mb-2">Message</label>
-                            <textarea id="message" name="message" rows="5" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary bg-white dark:bg-gray-700 text-base" required></textarea>
-                        </div>
-                        
-                        <button type="submit" class="w-full py-3 bg-primary hover:bg-primaryDark text-white rounded-lg transition shadow-lg flex items-center justify-center gap-2 animate-scale" style="animation-delay: 0.7s;">
-                            <span>Envoyer le message</span>
-                            <i class="fas fa-paper-plane"></i>
+                        <button type="submit" class="btn-submit" id="submit-btn">
+                            <i class="fas fa-paper-plane"></i> Envoyer le message
                         </button>
                     </form>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Footer -->
-    <footer class="py-10 bg-gray-900 text-white">
-        <div class="container mx-auto px-4">
-            <div class="flex flex-col md:flex-row justify-between items-center">
-                <div class="mb-6 md:mb-0 animate-fade-in" style="animation-delay: 0.2s;">
-                    <div class="font-bold text-xl text-primary mb-2">David<span class="text-white">.Kini</span></div>
-                    <p class="text-gray-400">Développeur Web & Maintenance Informatique</p>
-                </div>
-                
-                <div class="mb-6 md:mb-0 animate-fade-in" style="animation-delay: 0.3s;">
-                    <p class="text-center">&copy; 2024 David Kini. Tous droits réservés.</p>
-                </div>
-                
-                <div class="flex gap-4 animate-fade-in items-center" style="animation-delay: 0.4s;">
-                    <a href="https://www.facebook.com/bivins.david" target="_blank" class="text-gray-400 hover:text-white transition">
-                        <i class="fab fa-facebook-f"></i>
-                    </a>
-                    <a href="#" target="_blank" class="text-gray-400 hover:text-white transition">
-                        <i class="fab fa-twitter"></i>
-                    </a>
-                    <a href="https://www.instagram.com/david.developpeur?igsh=YzljYTk1ODg3Zg==" target="_blank" class="text-gray-400 hover:text-white transition">
-                        <i class="fab fa-instagram"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/" target="_blank" class="text-gray-400 hover:text-white transition">
-                        <i class="fab fa-linkedin-in"></i>
-                    </a>
-                    <a href="https://t.me/votreutilisateur" target="_blank" class="text-gray-400 hover:text-white transition">
-                        <i class="fab fa-telegram-plane"></i>
-                    </a>
-                    <a href="https://wa.me/243910072841" target="_blank" class="text-gray-400 hover:text-white transition">
-                        <i class="fab fa-whatsapp"></i>
-                    </a>
-                    <a href="https://youtube.com/@bienvenukini2527?si=VZdTKFqsGm0MzocE" target="_blank" class="text-gray-400 hover:text-white transition">
-                        <i class="fab fa-youtube"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </footer>
+<!-- FOOTER -->
+<footer>
+    <div class="footer-logo">Bienvenu<span>.Kini</span></div>
+    <p>© 2025 Bienvenu Kini · Développeur Full Stack & IA · Boma, RDC</p>
+    <p style="font-size:0.78rem;">Disponible pour collaborations & projets</p>
+</footer>
 
-    <script>
-        // Initialisation
-        document.addEventListener('DOMContentLoaded', function() {
-            // Menu mobile
-            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-            const mobileMenu = document.getElementById('mobileMenu');
-            
-            mobileMenuBtn.addEventListener('click', function() {
-                mobileMenu.classList.toggle('hidden');
-            });
-            
-            // Fermer le menu mobile lors du clic sur un lien
-            document.querySelectorAll('#mobileMenu a').forEach(link => {
-                link.addEventListener('click', function() {
-                    mobileMenu.classList.add('hidden');
-                });
-            });
-            
-            // Toggle mode sombre/clair
-            const themeToggle = document.getElementById('themeToggle');
-            themeToggle.addEventListener('click', function() {
-                document.documentElement.classList.toggle('dark');
-            });
-            
-            // Animation au défilement
-            function checkScroll() {
-                const animatedElements = document.querySelectorAll('.animate-slide-in, .animate-fade-in, .animate-slide-left, .animate-slide-right, .animate-scale, .animate-bounce-in, .animate-flip, .stagger-item');
-                
-                animatedElements.forEach(element => {
-                    const position = element.getBoundingClientRect().top;
-                    const windowHeight = window.innerHeight;
-                    
-                    // Déclencher l'animation quand l'élément est dans la vue (90% de la hauteur de fenêtre)
-                    if (position < windowHeight * 0.9) {
-                        element.style.animationPlayState = 'running';
-                    }
-                });
-            }
-            
-            window.addEventListener('scroll', checkScroll);
-            
-            // Animation des éléments visibles au chargement
-            function animateInitialElements() {
-                const elements = document.querySelectorAll('.animate-slide-in, .animate-fade-in, .animate-slide-left, .animate-slide-right, .animate-scale, .animate-bounce-in, .animate-flip, .stagger-item');
-                
-                setTimeout(() => {
-                    elements.forEach(element => {
-                        const position = element.getBoundingClientRect().top;
-                        const windowHeight = window.innerHeight;
-                        
-                        if (position < windowHeight) {
-                            element.style.animationPlayState = 'running';
-                        }
-                    });
-                }, 100);
-            }
-            
-            animateInitialElements();
-            
-            // Smooth scroll pour les ancres
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    const targetId = this.getAttribute('href');
-                    const targetElement = document.querySelector(targetId);
-                    
-                    if (targetElement) {
-                        window.scrollTo({
-                            top: targetElement.offsetTop - 70,
-                            behavior: 'smooth'
-                        });
-                    }
-                });
-            });
-            
-            // Animation formulaire de contact (simulation d'envoi)
-            const contactForm = document.querySelector('#contact form');
-            if (contactForm) {
-                contactForm.addEventListener('submit', function(e) {
-                    e.preventDefault();
-                    const submitBtn = this.querySelector('button[type="submit"]');
-                    const originalText = submitBtn.innerHTML;
-                    
-                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Envoi en cours...';
-                    submitBtn.disabled = true;
-                    
-                    setTimeout(() => {
-                        submitBtn.innerHTML = '<i class="fas fa-check"></i> Message envoyé!';
-                        submitBtn.classList.remove('bg-primary');
-                        submitBtn.classList.add('bg-green-600');
-                        
-                        // Réinitialiser le formulaire
-                        this.reset();
-                        
-                        // Revenir à l'état d'origine après un délai
-                        setTimeout(() => {
-                            submitBtn.innerHTML = originalText;
-                            submitBtn.disabled = false;
-                            submitBtn.classList.remove('bg-green-600');
-                            submitBtn.classList.add('bg-primary');
-                        }, 3000);
-                    }, 1500);
-                });
-            }
-        });
-    </script>
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+// Formulaire
+document.getElementById('contact-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submit-btn');
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Envoi...';
+    btn.disabled = true;
+    setTimeout(() => {
+        document.getElementById('contact-form').style.display = 'none';
+        document.getElementById('form-success').style.display = 'block';
+    }, 1200);
+});
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) { e.preventDefault(); window.scrollTo({ top: target.offsetTop - 64, behavior: 'smooth' }); }
+    });
+});
+
+// Nav active
+window.addEventListener('scroll', () => {
+    let current = '';
+    document.querySelectorAll('section[id]').forEach(s => {
+        if (window.scrollY >= s.offsetTop - 80) current = s.id;
+    });
+    document.querySelectorAll('.nav-links a').forEach(l => {
+        l.style.color = l.getAttribute('href') === '#' + current ? 'var(--text)' : '';
+    });
+});
+</script>
 </body>
 </html>
